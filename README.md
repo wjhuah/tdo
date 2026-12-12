@@ -3,8 +3,8 @@
 Search Tangut, meanings and Li Fanwen numbers. Each entry shows up to three automatically selected examples.
 
 ```bash
-git clone https://github.com/wjhuah/TDO.git
-cd TDO
+git clone https://github.com/wjhuah/tdo.git
+cd tdo
 python3 -m http.server 8020 --directory docs
 ```
 
