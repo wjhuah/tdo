@@ -6,8 +6,6 @@ const results = document.querySelector('#results');
 const input = document.querySelector('#query');
 const more = document.querySelector('#more-results');
 const buckets = new Map();
-const typeNames = {annotated_sentence:'Treebank sentence',provided_segment:'Corpus segment',transcription_line:'Transcription line'};
-const translationNames = {interlinear_gloss:'Gloss',reference_translation:'Reference',aligned_reference_text:'Chinese text',unspecified_translation_or_gloss:'Chinese',translation:''};
 const posNames = {N:'Noun',V:'Verb',ADJ:'Adjective',ADV:'Adverb',PRON:'Pronoun',NUM:'Numeral',PART:'Particle'};
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -49,20 +47,23 @@ async function example(id) {
 function exampleNode(row, entry) {
   const node=element('div',undefined,'example');
   node.append(highlight(row.text,entry.form));
-  const seen=new Set();
+  const grouped=new Map();
   const trs=[...row.translations].sort((a,b)=>({en:0,zh:1,ja:2}[a.lang]??3)-({en:0,zh:1,ja:2}[b.lang]??3));
   for(const tr of trs) {
     if(tr.kind==='interlinear_gloss')continue;
-    if(seen.has(tr.text))continue;
-    seen.add(tr.text);
+    const lang=tr.lang.toLowerCase();
+    if(!grouped.has(lang))grouped.set(lang,[]);
+    const texts=grouped.get(lang);
+    if(!texts.includes(tr.text))texts.push(tr.text);
+  }
+  for(const [lang,texts] of grouped) {
     const p=element('p',undefined,'translation');
-    const name=translationNames[tr.kind]??tr.lang;
-    p.append(element('span',name || tr.lang.toUpperCase(),'translation-type'),document.createTextNode(tr.text));
+    p.append(element('span',lang.toUpperCase(),'translation-type'),document.createTextNode(' '+texts.join(' / ')));
     node.append(p);
   }
   const cite=element('p',undefined,'citation');
   if(row.url)cite.append(link(row.work,row.url)); else cite.append(document.createTextNode(row.work));
-  cite.append(document.createTextNode(' · '+row.location+' · '+(typeNames[row.type]||row.type)));
+  if(row.location)cite.append(document.createTextNode(' · '+row.location));
   if(row.flags.length)cite.append(document.createTextNode(' · Editorial marks'));
   node.append(cite);
   return node;
@@ -80,7 +81,10 @@ function entryNode(entry) {
   if(entry.zh.length)article.append(element('p',entry.zh.join('；'),'zh'));
   
   const sources=element('div',undefined,'entry-sources');
-  for(const source of entry.sources)sources.append(link(source.name,source.url));
+  for(const source of entry.sources) {
+    const name=source.name.startsWith('MiCA')?'MiCA':source.name.toLowerCase()==='ccamc'?'CCAMC':null;
+    if(name)sources.append(link(name,source.url));
+  }
   article.append(sources);
   if(entry.examples.length) {
     const section=element('section',undefined,'usage');

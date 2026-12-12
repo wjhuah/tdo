@@ -21,4 +21,4 @@ python3 -m unittest -v
 
 Data: [MiCA](https://github.com/wjhuah/MiCA), [Open Tangut](https://github.com/imlooh/open-tangut) and the unified local corpus. Each example retains its work and location. Individual definitions link to their sources; original source terms continue to apply.
 
-The Tangut site name `𗺞𗗙𘝞𗗚` is a modern proposed name: net + genitive + Sea of Writing. It is not an attested historical term for the Internet.
+The Tangut site name `𗺞𗀔𘝞𗗚` is a modern proposed name: net + on + Sea of Writing. It is not an attested historical term for the Internet.
