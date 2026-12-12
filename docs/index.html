@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Tangut Dictionary Online">
+<title>Tangut Dictionary Online</title>
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tangut&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+<script src="app.js?v=3" defer></script>
+</head>
+<body>
+<header>
+<a class="brand" href="./"><img class="logo" src="logo.png" alt=""><span>Tangut Dictionary Online</span></a>
+<span class="tangut site-name" lang="txg" title="Modern name: Net · GEN · Sea of Writing">𗺞𗗙𘝞𗗚</span>
+</header>
+<main>
+<form id="search-form" role="search">
+<input id="query" type="search" aria-label="Tangut, meaning, Li Fanwen number" placeholder="Tangut, meaning, Li Fanwen number" autocomplete="off" spellcheck="false">
+</form>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="results" aria-label="Dictionary results"></section>
+<button id="more-results" hidden>Show more</button>
+</main>
+<footer>Source: <a href="https://github.com/wjhuah/MiCA" target="_blank" rel="noopener noreferrer">MiCA</a> and <a href="https://github.com/imlooh/open-tangut" target="_blank" rel="noopener noreferrer">Open Tangut</a></footer>
+</body>
+</html>

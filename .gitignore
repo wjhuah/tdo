@@ -1,0 +1,6 @@
+__pycache__/
+.DS_Store
+docs/data/*.json
+*.sqlite
+raw/
+reports/
